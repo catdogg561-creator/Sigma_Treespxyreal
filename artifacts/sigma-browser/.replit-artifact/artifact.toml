@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Sigma-Trees Safe Browser"
+version = "1.0.0"
+id = "artifacts/sigma-browser"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21252
+
+[services.development]
+run = "pnpm --filter @workspace/sigma-browser run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/sigma-browser", "run", "build" ]
+publicDir = "artifacts/sigma-browser/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21252"
+BASE_PATH = "/"
