@@ -136,7 +136,7 @@ router.get("/proxy/check", (req: Request, res: Response) => {
     if (isBlockedSearch(urlOrQuery)) {
       return res.json({ blocked: true, isSearch: true, reason: "blocked_content" });
     }
-    const searchUrl = `https://duckduckgo.com{encodeURIComponent(urlOrQuery)}`;
+    const searchUrl = `https://mojeek.com{encodeURIComponent(urlOrQuery)}`;
     return res.json({ blocked: false, isSearch: true, targetUrl: searchUrl });
   }
 
