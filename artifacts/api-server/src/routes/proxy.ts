@@ -1,14 +1,8 @@
 import { Router, type IRouter } from "express";
 import type { Request, Response } from "express";
-import { Agent } from "undici";
 
 const router: IRouter = Router();
 
-const insecureAgent = new Agent({
-  connect: {
-    rejectUnauthorized: false,
-  },
-});
 
 const BLOCKED_DOMAINS: string[] = [
   "pornhub.com",
@@ -176,8 +170,6 @@ router.get("/proxy/fetch", async (req: Request, res: Response) => {
 
     const response = await fetch(targetUrl, {
       signal: controller.signal,
-      // @ts-expect-error undici dispatcher option
-      dispatcher: insecureAgent,
       headers: {
         "User-Agent":
           "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
