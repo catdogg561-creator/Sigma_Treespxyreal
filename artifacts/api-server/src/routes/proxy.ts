@@ -1,9 +1,16 @@
 import { Router, type IRouter } from "express";
 import type { Request, Response } from "express";
+import { Agent } from "undici";
 
 const router: IRouter = Router();
 
-const BLOCKED_DOMAINS = [
+const insecureAgent = new Agent({
+  connect: {
+    rejectUnauthorized: false,
+  },
+});
+
+const BLOCKED_DOMAINS: string[] = [
   "pornhub.com",
   "xhamster.com",
   "xfanf.com",
@@ -48,8 +55,8 @@ const BLOCKED_DOMAINS = [
   "horny",
 ];
 
-const BLOCKED_KEYWORDS = [
-  "porn",
+const BLOCKED_KEYWORDS: string[] = [
+   "porn",
   "xxx",
   "sex",
   "nude",
@@ -135,7 +142,7 @@ router.get("/proxy/check", (req: Request, res: Response) => {
     if (isBlockedSearch(urlOrQuery)) {
       return res.json({ blocked: true, isSearch: true, reason: "blocked_content" });
     }
-    const searchUrl = `https://duckduckgo.com/?q=${encodeURIComponent(urlOrQuery)}`;
+    const searchUrl = `https://duckduckgo.com{encodeURIComponent(urlOrQuery)}`;
     return res.json({ blocked: false, isSearch: true, targetUrl: searchUrl });
   }
 
@@ -169,13 +176,14 @@ router.get("/proxy/fetch", async (req: Request, res: Response) => {
 
     const response = await fetch(targetUrl, {
       signal: controller.signal,
+      // @ts-expect-error undici dispatcher option
+      dispatcher: insecureAgent,
       headers: {
         "User-Agent":
           "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
         Accept:
           "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
         "Accept-Language": "en-US,en;q=0.5",
-        "Accept-Encoding": "gzip, deflate, br",
         Connection: "keep-alive",
         "Upgrade-Insecure-Requests": "1",
       },
@@ -191,7 +199,6 @@ router.get("/proxy/fetch", async (req: Request, res: Response) => {
       return res.status(403).json({ error: "blocked" });
     }
 
-    // Strip headers that would block iframe embedding or CORS
     const blockedResponseHeaders = [
       "x-frame-options",
       "content-security-policy",
