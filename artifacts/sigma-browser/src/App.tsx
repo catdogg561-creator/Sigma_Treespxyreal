@@ -144,7 +144,7 @@ const QUICK_LINKS = [
   { label: "Roblox",      url: "https://www.roblox.com",        icon: "🟥" },
   { label: "Twitch",      url: "https://www.twitch.tv",         icon: "🎮" },
   { label: "Wikipedia",   url: "https://www.wikipedia.org",     icon: "📖" },
-  { label: "DuckDuckGo",  url: "https://www.duckduckgo.com",    icon: "🔍" },
+  { label: "DuckDuckGo",  url: "https://www.mojeek.com",    icon: "🔍" },
   { label: "GitHub",      url: "https://www.github.com",        icon: "🐙" },
   { label: "Khan Academy",url: "https://www.khanacademy.org",   icon: "📚" },
 ];
@@ -249,7 +249,7 @@ export default function App() {
 
     let targetUrl: string;
     if (isSearchQuery(trimmed)) {
-      targetUrl = `https://duckduckgo.com/?q=${encodeURIComponent(trimmed)}`;
+      targetUrl = `https://mojeek.com${encodeURIComponent(trimmed)}`;
     } else {
       targetUrl = normalizeUrl(trimmed);
     }
