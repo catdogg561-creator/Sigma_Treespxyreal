@@ -144,7 +144,7 @@ const QUICK_LINKS = [
   { label: "Roblox",      url: "https://www.roblox.com",        icon: "🟥" },
   { label: "Twitch",      url: "https://www.twitch.tv",         icon: "🎮" },
   { label: "Wikipedia",   url: "https://www.wikipedia.org",     icon: "📖" },
-  { label: "DuckDuckGo",  url: "https://www.mojeek.com",    icon: "🔍" },
+  { label: "DuckDuckGo",  url: "https://mojeek.com",    icon: "🔍" },
   { label: "GitHub",      url: "https://www.github.com",        icon: "🐙" },
   { label: "Khan Academy",url: "https://www.khanacademy.org",   icon: "📚" },
 ];
